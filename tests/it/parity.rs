@@ -26,6 +26,7 @@ use wiremock::{Mock, Request, matchers::any};
 
 const REQUESTS: &str = include_str!("../fixtures/parity/requests.json");
 const ANSWERS: &str = include_str!("../fixtures/parity/answers.json");
+const NEEDED_FIELDS: &str = include_str!("../fixtures/parity/needed_fields.json");
 
 const ORDER_ID: &str = "0d2abd8d-3625-4c83-a806-98abf35567cc";
 const REPLACE_ID: &str = "7c9e6679-7425-40de-944b-e07fc1f90ae7";
@@ -440,17 +441,92 @@ fn plain(value: &Value) -> String {
     }
 }
 
+/// Calls a macro with every type of answer.
+macro_rules! with_answer_types {
+    ($then:ident) => {
+        $then! {
+            Account Portfolio Quote TaxLotSummary TaxLotDetails TaxLotFile HistoryPage
+            InstrumentInfo BondPage Bond OptionExpirations OptionChain OptionGreeks
+            StrategyQuote Bars EventCharts EventCategory EventPage EventDetails
+            OrderEstimate MultiLegEstimate Order LiveOrder LiveTrade
+        }
+    };
+}
+
 #[test]
 fn reads_every_field_python_reads() {
     let mut answers: Map<String, Value> = serde_json::from_str(ANSWERS).unwrap();
     macro_rules! check {
         ($($type:ident)+) => { $(missing::<$type>(stringify!($type), &mut answers);)+ };
     }
-    check! {
-        Account Portfolio Quote TaxLotSummary TaxLotDetails TaxLotFile HistoryPage
-        InstrumentInfo BondPage Bond OptionExpirations OptionChain OptionGreeks
-        StrategyQuote Bars EventCharts EventCategory EventPage EventDetails
-        OrderEstimate MultiLegEstimate Order LiveOrder LiveTrade
-    }
+    with_answer_types!(check);
     assert!(answers.is_empty(), "not compared: {:?}", answers.keys());
+}
+
+fn places(value: &Value, at: &str, found: &mut Vec<String>) {
+    let items: Vec<(String, &Value)> = match value {
+        Value::Object(fields) => fields.iter().map(|(k, v)| (k.clone(), v)).collect(),
+        Value::Array(items) => (0..).map(|i: usize| i.to_string()).zip(items).collect(),
+        _ => return,
+    };
+    for (key, item) in items {
+        let at = format!("{at}/{key}");
+        places(item, &at, found);
+        found.push(at);
+    }
+}
+
+/// Takes away one field at a time, and lists where this crate and Python
+/// disagree on whether the answer can still be read.
+fn disagreements<T: DeserializeOwned>(name: &str, answer: &Value, needed: &Value) -> Vec<String> {
+    let mut all = Vec::new();
+    places(answer, "", &mut all);
+    let mut found = Vec::new();
+    for place in &all {
+        let (holder, key) = place.rsplit_once('/').unwrap();
+        for how in ["missing", "null"] {
+            let mut answer = answer.clone();
+            match (how, answer.pointer_mut(holder).unwrap()) {
+                ("missing", Value::Object(fields)) => drop(fields.remove(key)),
+                ("missing", _) => continue,
+                _ => *answer.pointer_mut(place).unwrap() = Value::Null,
+            }
+            let python_refuses = needed[how].as_array().unwrap().contains(&json!(place));
+            let rust_refuses = serde_json::from_value::<T>(answer).is_err();
+            if python_refuses != rust_refuses {
+                let who = if rust_refuses { "Rust" } else { "Python" };
+                found.push(format!("{who} refuses {name}{place} {how}"));
+            }
+        }
+    }
+    found
+}
+
+#[test]
+fn copes_with_the_same_missing_fields_as_python() {
+    let answers: Value = serde_json::from_str(ANSWERS).unwrap();
+    let needed: Value = serde_json::from_str(NEEDED_FIELDS).unwrap();
+    let mut found = BTreeSet::new();
+    macro_rules! check {
+        ($($type:ident)+) => { $({
+            let name = stringify!($type);
+            let variants = answers[name].as_array().unwrap();
+            for (answer, needed) in variants.iter().zip(needed[name].as_array().unwrap()) {
+                found.extend(disagreements::<$type>(name, answer, needed));
+            }
+        })+ };
+    }
+    with_answer_types!(check);
+    let on_purpose = [
+        "Python refuses Order/expiration/timeInForce missing",
+        "Python refuses Order/expiration/timeInForce null",
+        "Python refuses Portfolio/orders/0/expiration/timeInForce missing",
+        "Python refuses Portfolio/orders/0/expiration/timeInForce null",
+        "Rust refuses EventCategory/eventFrequency/frequencies/0 null",
+        "Rust refuses LiveOrder/status null",
+        "Rust refuses LiveTrade/status null",
+        "Rust refuses Order/status null",
+        "Rust refuses Portfolio/orders/0/status null",
+    ];
+    assert_eq!(found, on_purpose.map(str::to_owned).into());
 }

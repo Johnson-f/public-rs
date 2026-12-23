@@ -4,9 +4,10 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Unofficial SDK for the Public.com brokerage API"
-license = "MIT"
+license = "Apache-2.0"
 readme = "README.md"
-include = ["/src/**", "/tests/**", "/examples/**", "/README.md", "/PARITY.md", "/LICENSE"]
+repository = "https://github.com/Johnson-f/public-rs"
+include = ["/src/**", "/tests/**", "/examples/**", "/README.md", "/PARITY.md", "/CHANGELOG.md", "/LICENSE"]
 
 [dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }

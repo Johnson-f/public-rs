@@ -7,8 +7,10 @@ use std::{
 use futures_util::{SinkExt, StreamExt};
 use public_rs::{
     Error, PublicClient,
+    orders::OrderStatus,
     streaming::{LiveUpdate, LiveUpdates, StreamOptions},
 };
+use rust_decimal::dec;
 use serde_json::{Value, json};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
@@ -232,6 +234,40 @@ async fn reads_new_and_old_messages_and_ignores_the_rest() {
         "/userapigateway?accountIds=ACC1&channels=order,trade"
     );
     assert_eq!(token, "Bearer token-1");
+}
+
+/// Sent by Public on 2026-11-17, with the account number replaced. Copied from
+/// the Python SDK's tests.
+#[tokio::test]
+async fn reads_messages_captured_from_public() {
+    let mut server = Server::start(Script::default()).await;
+    let mut updates = server.stream();
+    let mut socket = server.connection().await;
+    for message in include_str!("../fixtures/real_live_messages.jsonl").lines() {
+        send(&mut socket, message).await;
+    }
+    expect(
+        &mut updates,
+        &["connected false", "01a1ea6e-b273-72b6-b78b-a3464afc2b4e v1"],
+    )
+    .await;
+
+    let Some(Ok(LiveUpdate::Order { order, sent_at })) = next(&mut updates).await else {
+        panic!("expected the filled order");
+    };
+    assert_eq!(order.status, OrderStatus::Filled);
+    assert_eq!(order.version, 2);
+    assert_eq!(order.filled_quantity, Some(dec!(1)));
+    assert_eq!(order.average_price, Some(dec!(150.105)));
+    assert!(sent_at.is_some());
+
+    let Some(Ok(LiveUpdate::Trade { trade, .. })) = next(&mut updates).await else {
+        panic!("expected the trade");
+    };
+    assert_eq!(trade.trade_id, "a1222369541");
+    assert_eq!(trade.order_id.as_deref(), Some(order.order_id.as_str()));
+    assert_eq!(trade.price, dec!(150.105));
+    assert_eq!(trade.market_identification_code.as_deref(), Some("JNST"));
 }
 
 #[tokio::test]

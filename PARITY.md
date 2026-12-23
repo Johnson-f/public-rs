@@ -3,7 +3,8 @@
 Compared with `publicdotcom-py` v0.2.2. `parity/functions.toml` pairs every
 public Python function with its Rust match, or says why there isn't one.
 `tests/it/parity.rs` replays recorded cases to check that both send the same
-messages, and that Rust can read every field Python can. Everything below is
+messages, that Rust can read every field Python can, and that both cope with the
+same missing fields. Everything below is
 different on purpose.
 
 ## Orders
@@ -27,6 +28,8 @@ different on purpose.
 | | Python | Here |
 |---|---|---|
 | Words Public adds later | Some become `UNKNOWN` | Kept as `Other("THE_WORD")` |
+| An empty (`null`) order status, trade status or event frequency | Becomes `UNKNOWN` | An error, so you never guess whether an order filled |
+| An order that doesn't say how long it stays open | An error | `time_in_force` is `None` |
 | An answer without `quotes` or `orders` | Looks like an empty list | An error |
 | Price watching | Calls your function | A loop: `next().await` |
 | Trouble while watching prices | Reported after 10 failures | Same, but a refusal that won't fix itself is reported at once |

@@ -11,8 +11,10 @@ instead of saving when a recording would change.
 """
 
 import asyncio
+import copy
 import inspect
 import json
+import logging
 import re
 import sys
 import tomllib
@@ -665,6 +667,49 @@ def sample_answers():
     return answers
 
 
+def places(value, at=()):
+    items = value.items() if isinstance(value, dict) else enumerate(value) if isinstance(value, list) else ()
+    for key, item in items:
+        yield (*at, key)
+        yield from places(item, (*at, key))
+
+
+def python_refuses(model, answer, place, change):
+    answer = copy.deepcopy(answer)
+    holder = answer
+    for key in place[:-1]:
+        holder = holder[key]
+    change(holder, place[-1])
+    try:
+        model.model_validate(answer)
+    except ValueError:
+        return True
+    return False
+
+
+def needed_fields(answers):
+    """Which fields Python can't do without, for each sample answer."""
+    changes = {"missing": dict.pop, "null": lambda holder, key: holder.__setitem__(key, None)}
+    logging.disable()
+    needed = {
+        name: [
+            {
+                how: [
+                    "/" + "/".join(map(str, place))
+                    for place in places(answer)
+                    if (how == "null" or isinstance(place[-1], str))
+                    and python_refuses(ANSWERS[name], answer, place, change)
+                ]
+                for how, change in changes.items()
+            }
+            for answer in variants
+        ]
+        for name, variants in answers.items()
+    }
+    logging.disable(logging.NOTSET)
+    return needed
+
+
 def check_functions():
     listed = tomllib.loads((ROOT / "parity" / "functions.toml").read_text())
     rust = "\n".join(path.read_text() for path in (ROOT / "src").rglob("*.rs"))
@@ -697,9 +742,11 @@ async def main():
         "two": build_stream_url("https://api.public.com", ["A1", "B2"], ["order"]),
         "all": build_stream_url("https://api.public.com", ["*"], ["trade"]),
     }
+    answers = sample_answers()
     recordings = {
         "requests.json": requests,
-        "answers.json": sample_answers(),
+        "answers.json": answers,
+        "needed_fields.json": needed_fields(answers),
         "stream_addresses.json": streams,
     }
     FIXTURES.mkdir(parents=True, exist_ok=True)
