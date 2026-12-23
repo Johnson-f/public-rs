@@ -1,0 +1,63 @@
+{
+  "quotes": [
+    {
+      "instrument": { "symbol": "AAPL", "type": "EQUITY" },
+      "outcome": "SUCCESS",
+      "last": "271.3200",
+      "lastTimestamp": "2026-12-22T21:00:00Z",
+      "bid": "271.30",
+      "bidSize": 100,
+      "bidTimestamp": "2026-12-22T20:59:59Z",
+      "ask": "271.34",
+      "askSize": "10",
+      "askTimestamp": "2026-12-22T20:59:58Z",
+      "volume": 6321507.562155,
+      "previousClose": "270.00",
+      "oneDayChange": { "change": "1.32", "percentChange": "0.49" }
+    },
+    {
+      "instrument": { "symbol": "AAPL270115C00180000", "type": "OPTION" },
+      "outcome": "SUCCESS",
+      "bid": "91.00",
+      "ask": "92.00",
+      "openInterest": 4200,
+      "optionDetails": {
+        "greeks": {
+          "delta": "0.95",
+          "gamma": "0.01",
+          "theta": "-0.05",
+          "vega": "0.10",
+          "rho": "0.20",
+          "impliedVolatility": "0.31"
+        },
+        "strikePrice": "180.00",
+        "midPrice": "91.50"
+      }
+    },
+    {
+      "instrument": { "symbol": "BTC", "type": "CRYPTO" },
+      "outcome": "SUCCESS",
+      "last": "0.00001234",
+      "bidSize": "0.5"
+    },
+    {
+      "instrument": { "symbol": "912810TM0-BOND", "type": "BOND" },
+      "outcome": "SUCCESS",
+      "bondDetails": {
+        "askMinSize": "1000",
+        "bidMinSize": "2000",
+        "askMarkup": "0.5",
+        "bidMarkup": "0.4",
+        "suggestedBuyPrice": "99.50",
+        "suggestedSellPrice": "99.10",
+        "minBuyAmount": "1000.00",
+        "minBuyIncrementAmount": "100.00"
+      }
+    },
+    {
+      "instrument": { "symbol": "NOPE", "type": "EQUITY" },
+      "outcome": "DELAYED",
+      "last": null
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+[submodule "publicdotcom-py"]
+	path = publicdotcom-py
+	url = https://github.com/PublicDotCom/publicdotcom-py

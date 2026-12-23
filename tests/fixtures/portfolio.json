@@ -1,0 +1,92 @@
+{
+  "accountId": "ACC1",
+  "accountType": "BROKERAGE",
+  "buyingPower": {
+    "cashOnlyBuyingPower": "1000.50",
+    "buyingPower": "2001.00",
+    "optionsBuyingPower": "1000.50",
+    "dayTradeBuyingPower": "4002.00"
+  },
+  "equity": [
+    { "type": "STOCK", "value": "300.21", "percentageOfPortfolio": "23.08" },
+    { "type": "MOON_ROCKS", "value": 5 }
+  ],
+  "positions": [
+    {
+      "instrument": { "symbol": "VT", "name": "World Stock Fund", "type": "EQUITY" },
+      "quantity": "2",
+      "openedAt": "2026-11-17T16:54:46.333913795Z",
+      "currentValue": "300.21",
+      "percentOfPortfolio": "23.08",
+      "lastPrice": { "lastPrice": 150.105, "timestamp": "2026-12-22T21:00:00Z" },
+      "instrumentGain": { "gainValue": "1.10", "gainPercentage": "0.74", "timestamp": "2026-12-22T21:00:00Z" },
+      "positionDailyGain": { "gainValue": "-2.20", "gainPercentage": "-0.73", "timestamp": null },
+      "costBasis": {
+        "totalCost": "290.00",
+        "unitCost": "145.00",
+        "gainValue": "10.21",
+        "gainPercentage": "3.52",
+        "lastUpdate": "2026-12-22T21:00:00Z"
+      },
+      "strategyIds": ["S1"]
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "O1",
+      "bracketId": "B1",
+      "instrument": { "symbol": "VT", "type": "EQUITY" },
+      "createdAt": "2026-12-22T15:00:00-05:00",
+      "type": "TRAILING_STOP_LIMIT",
+      "side": "SELL",
+      "status": "PARTIALLY_FILLED",
+      "quantity": "2",
+      "notionalValue": null,
+      "expiration": { "timeInForce": "GTD", "expirationTime": "2027-01-05T21:00:00Z" },
+      "limitPrice": "140.00",
+      "stopPrice": "141.00",
+      "trailingStop": { "type": "PERCENTAGE", "value": "0.05", "limitOffset": "1.00" },
+      "highWatermark": "151.00",
+      "closedAt": null,
+      "openCloseIndicator": "CLOSE",
+      "filledQuantity": "1",
+      "averagePrice": "150.10500000",
+      "legs": [
+        {
+          "instrument": { "symbol": "VT", "type": "EQUITY" },
+          "side": "SELL",
+          "openCloseIndicator": null,
+          "ratioQuantity": 100
+        }
+      ],
+      "rejectReason": "none"
+    },
+    {
+      "orderId": "O2",
+      "instrument": { "symbol": "X", "type": "HOLOGRAM" },
+      "type": "PEGGED",
+      "side": "BORROW",
+      "status": "DAYDREAMING",
+      "somethingNew": { "nested": true }
+    }
+  ],
+  "strategies": [
+    {
+      "strategyId": "S1",
+      "displayName": "$180/$185 Call Spread",
+      "quantity": "2",
+      "currentValue": "500.00",
+      "percentOfPortfolio": "2.5",
+      "lastPrice": { "lastPrice": "2.50" },
+      "positionDailyGain": { "gainValue": "3.00" },
+      "costBasis": { "totalCost": "450.00" },
+      "optionLegs": [
+        { "symbol": "AAPL270115C00180000", "positionType": "LONG", "ratioQuantity": "1" },
+        { "symbol": "AAPL270115C00185000", "positionType": "SHORT", "ratioQuantity": "1" }
+      ]
+    }
+  ],
+  "cash": "1000.50",
+  "totalAccountValue": "1300.71",
+  "availableToWithdraw": { "cashOnlyAvailableToWithdraw": "900.00", "availableToWithdraw": "950.00" }
+}
