@@ -1,7 +1,6 @@
 //! Shows your accounts, one account's holdings, and the price of Apple.
 
-use std::env;
-use std::error::Error;
+use std::{env, error::Error};
 
 use public_rs::{Decimal, Instrument, PublicClient};
 

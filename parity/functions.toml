@@ -1,0 +1,94 @@
+# Every public function of the Python SDK, with its Rust match or the reason it
+# was left out. `parity/record.py` fails if this list isn't complete.
+
+[AsyncPublicApiClient]
+api_endpoint = { left_out = "the address can't change after building; build another client" }
+close = { left_out = "dropping the client closes it" }
+stream = "PublicClient::stream"
+get_accounts = "PublicClient::get_accounts"
+get_portfolio = "PublicClient::get_portfolio"
+get_unrealized_tax_lots = "PublicClient::get_unrealized_tax_lots"
+get_unrealized_tax_lots_for_symbol = "PublicClient::get_unrealized_tax_lots_for_symbol"
+get_unrealized_tax_lots_csv = "PublicClient::get_unrealized_tax_lots_csv"
+get_history = "PublicClient::get_history"
+get_all_instruments = "PublicClient::get_all_instruments"
+get_instrument = "PublicClient::get_instrument"
+search_bonds = "PublicClient::search_bonds"
+get_bond_details = "PublicClient::get_bond_details"
+get_quotes = "PublicClient::get_quotes"
+get_option_expirations = "PublicClient::get_option_expirations"
+get_option_chain = "PublicClient::get_option_chain"
+get_bars = "PublicClient::get_bars"
+get_event_contract_bars = "PublicClient::get_event_contract_bars"
+get_event_categories = "PublicClient::get_event_categories"
+get_event_summary = "PublicClient::get_event_summary"
+get_event_details = "PublicClient::get_event_details"
+get_current_event = "PublicClient::get_current_event"
+wait_for_current_event = "PublicClient::wait_for_current_event"
+wait_for_settlement = "PublicClient::wait_for_settlement"
+get_option_greeks = "PublicClient::get_option_greeks"
+get_option_greek = "PublicClient::get_option_greek"
+get_strategy_quote = "PublicClient::get_strategy_quote"
+perform_preflight_calculation = "PublicClient::estimate_order"
+perform_multi_leg_preflight_calculation = "PublicClient::estimate_multileg_order"
+preflight_short_order = "OrderRequest::short"
+preflight_call_credit_spread = "MultiLegOrder::spread"
+preflight_call_debit_spread = "MultiLegOrder::spread"
+preflight_put_credit_spread = "MultiLegOrder::spread"
+preflight_put_debit_spread = "MultiLegOrder::spread"
+place_call_credit_spread = "MultiLegOrder::spread"
+place_call_debit_spread = "MultiLegOrder::spread"
+place_put_credit_spread = "MultiLegOrder::spread"
+place_put_debit_spread = "MultiLegOrder::spread"
+place_short_order = "OrderRequest::short"
+preflight_buy_event_contract = "OrderRequest::buy_event_contract"
+buy_event_contract = "OrderRequest::buy_event_contract"
+flatten_and_go_short = "experimental::flatten_and_go_short"
+place_order = "PublicClient::place_order"
+place_multileg_order = "PublicClient::place_multileg_order"
+get_order = "PublicClient::get_order"
+get_order_v2 = { left_out = "an old name for get_order" }
+search_orders = "PublicClient::search_orders"
+cancel_order = "PublicClient::cancel_order"
+cancel_and_replace_order = "PublicClient::replace_order"
+
+[AsyncStrategyPreflight]
+credit_spread = "MultiLegOrder::spread_from_strikes"
+debit_spread = "MultiLegOrder::spread_from_strikes"
+
+[AsyncPriceStream]
+subscribe = "PublicClient::watch_prices"
+unsubscribe = "PriceWatchControl::stop"
+unsubscribe_all = { left_out = "each watch belongs to you; drop or stop the ones you made" }
+set_polling_frequency = "PriceWatchControl::set_interval"
+get_active_subscriptions = { left_out = "each watch belongs to you, so there is no shared list" }
+get_subscription_info = "PriceWatchControl::interval"
+pause = "PriceWatchControl::pause"
+resume = "PriceWatchControl::resume"
+
+[AsyncNewOrder]
+order_id = "PlacedOrder::id"
+account_id = { left_out = "it is the account of the client that placed the order" }
+subscribe_updates = "PlacedOrder::watch"
+unsubscribe = { left_out = "drop the OrderWatch" }
+get_status = "PlacedOrder::status"
+get_details = "PlacedOrder::details"
+wait_for_status = "PlacedOrder::wait_for_status"
+wait_for_fill = "PlacedOrder::wait_for_fill"
+wait_for_terminal_status = "PlacedOrder::wait_until_final"
+cancel = "PlacedOrder::cancel"
+
+[AccountStream]
+start = { left_out = "PublicClient::stream starts it" }
+close = "LiveUpdates::close"
+wait = { left_out = "call LiveUpdates::next until it returns None" }
+is_running = "LiveUpdates::is_running"
+is_connected = "LiveUpdates::is_connected"
+error = { left_out = "LiveUpdates::next returns the error" }
+
+[AsyncAccountStream]
+start = { left_out = "PublicClient::stream starts it" }
+close = "LiveUpdates::close"
+is_running = "LiveUpdates::is_running"
+is_connected = "LiveUpdates::is_connected"
+error = { left_out = "LiveUpdates::next returns the error" }

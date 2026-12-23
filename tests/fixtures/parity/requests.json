@@ -1,0 +1,1416 @@
+{
+  "accounts": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/account",
+    "query": []
+  },
+  "bars": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/historicdata/EQUITY/AAPL/DAY",
+    "query": []
+  },
+  "bars_all_options": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/historicdata/CRYPTO/BTC/SINCE_PURCHASE/ONE_DAY",
+    "query": [
+      [
+        "ipoDate",
+        "2020-12-10"
+      ],
+      [
+        "purchaseDate",
+        "2026-01-05"
+      ],
+      [
+        "tradingSessionToggle",
+        "ALL_SESSIONS"
+      ]
+    ]
+  },
+  "bond_details": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/marketdata/ACC1/bond-details/912810TM0-BOND",
+    "query": []
+  },
+  "bonds": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/instruments/bonds",
+    "query": []
+  },
+  "bonds_filtered": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/instruments/bonds",
+    "query": [
+      [
+        "bondStatus",
+        "OUTSTANDING"
+      ],
+      [
+        "bondType",
+        "CORPORATE"
+      ],
+      [
+        "bondType",
+        "TREASURY"
+      ],
+      [
+        "callable",
+        "false"
+      ],
+      [
+        "couponFrequency",
+        "SEMI_ANNUAL"
+      ],
+      [
+        "issuer",
+        "Apple Inc"
+      ],
+      [
+        "issuerSymbol",
+        "AAPL"
+      ],
+      [
+        "issuerSymbol",
+        "MSFT"
+      ],
+      [
+        "liquidityRating",
+        "3"
+      ],
+      [
+        "liquidityRating",
+        "4"
+      ],
+      [
+        "maxCoupon",
+        "6"
+      ],
+      [
+        "maxCurrentYield",
+        "7.25"
+      ],
+      [
+        "maxLiquidityRating",
+        "5"
+      ],
+      [
+        "maxMaturityDate",
+        "2030-01-01"
+      ],
+      [
+        "maxParValue",
+        "5000"
+      ],
+      [
+        "minCoupon",
+        "1.5"
+      ],
+      [
+        "minCurrentYield",
+        "2"
+      ],
+      [
+        "minLiquidityRating",
+        "1"
+      ],
+      [
+        "minMaturityDate",
+        "2027-01-01"
+      ],
+      [
+        "minParValue",
+        "1000"
+      ],
+      [
+        "pageNumber",
+        "2"
+      ],
+      [
+        "pageSize",
+        "50"
+      ],
+      [
+        "partialPar",
+        "true"
+      ],
+      [
+        "perpetual",
+        "false"
+      ],
+      [
+        "rating",
+        "AA+"
+      ],
+      [
+        "rating",
+        "BBB-"
+      ],
+      [
+        "ratingCategory",
+        "INVESTMENT_GRADE"
+      ],
+      [
+        "sortDirection",
+        "DESC"
+      ],
+      [
+        "sortProperty",
+        "maturityDate"
+      ],
+      [
+        "spCreditwatch",
+        "POSITIVE"
+      ],
+      [
+        "spOutlook",
+        "STABLE"
+      ],
+      [
+        "treasurySubtype",
+        "BILL"
+      ]
+    ]
+  },
+  "buy_event": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "KXBTC15M-26DEC23-T100",
+        "type": "EVENTCONTRACT"
+      },
+      "limitPrice": "0.43",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "10.00"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "buy_event_at": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "KXBTC15M-26DEC23-T100",
+        "type": "EVENTCONTRACT"
+      },
+      "limitPrice": "0.50",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "3.00"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "cancel_order": {
+    "body": null,
+    "method": "DELETE",
+    "path": "/userapigateway/trading/ACC1/order/0d2abd8d-3625-4c83-a806-98abf35567cc",
+    "query": []
+  },
+  "current_event": {
+    "body": {
+      "category": "Crypto",
+      "displayResolvedEvents": false,
+      "filters": {
+        "eventSymbols": [],
+        "frequencies": [
+          "FIFTEEN_MINUTES"
+        ]
+      },
+      "sortingMode": "EXPIRATION"
+    },
+    "method": "POST",
+    "path": "/userapigateway/eventcontract/summary",
+    "query": []
+  },
+  "estimate_amount": {
+    "body": {
+      "amount": "100.50",
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "orderSide": "BUY",
+      "orderType": "MARKET"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/single-leg",
+    "query": []
+  },
+  "estimate_call_credit": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00195000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "-2.50",
+      "orderType": "LIMIT",
+      "quantity": "1"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/multi-leg",
+    "query": []
+  },
+  "estimate_call_debit": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00195000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "2.50",
+      "orderType": "LIMIT",
+      "quantity": "1"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/multi-leg",
+    "query": []
+  },
+  "estimate_event": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "KXBTC15M-26DEC23-T100",
+        "type": "EVENTCONTRACT"
+      },
+      "limitPrice": "0.44",
+      "orderSide": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "10.00"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/single-leg",
+    "query": []
+  },
+  "estimate_everything": {
+    "body": {
+      "equityMarketSession": "EXTENDED",
+      "expiration": {
+        "expirationTime": "<later>",
+        "timeInForce": "GTD"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "limitPrice": "200.00",
+      "openCloseIndicator": "CLOSE",
+      "orderSide": "SELL",
+      "orderType": "STOP_LIMIT",
+      "quantity": "2.50000",
+      "stopPrice": "201.50",
+      "taxLotMatchingInstructions": [
+        {
+          "quantity": "2.5",
+          "taxLotId": "lot-1"
+        }
+      ],
+      "validateOrder": false
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/single-leg",
+    "query": []
+  },
+  "estimate_market": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "orderSide": "BUY",
+      "orderType": "MARKET",
+      "quantity": "10.00000"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/single-leg",
+    "query": []
+  },
+  "estimate_multileg": {
+    "body": {
+      "equityMarketSession": "CORE",
+      "expiration": {
+        "expirationTime": "<later>",
+        "timeInForce": "GTD"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL",
+            "type": "EQUITY"
+          },
+          "ratioQuantity": 100,
+          "side": "BUY"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        }
+      ],
+      "limitPrice": "185.25",
+      "orderType": "LIMIT",
+      "quantity": "2",
+      "validateOrder": false
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/multi-leg",
+    "query": []
+  },
+  "estimate_put_credit": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL261218P00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218P00185000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "-2.50",
+      "orderType": "LIMIT",
+      "quantity": "1"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/multi-leg",
+    "query": []
+  },
+  "estimate_put_debit": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL261218P00185000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218P00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "2.50",
+      "orderType": "LIMIT",
+      "quantity": "1"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/multi-leg",
+    "query": []
+  },
+  "estimate_short": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "openCloseIndicator": "OPEN",
+      "orderSide": "SELL",
+      "orderType": "MARKET",
+      "quantity": "5.00000"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/single-leg",
+    "query": []
+  },
+  "event_bars": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/historicdata/event-contracts/KXBTC15M-26DEC23/bars/DAY",
+    "query": [
+      [
+        "symbols",
+        "A-T1,A-T2"
+      ]
+    ]
+  },
+  "event_categories": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/eventcontract/summary/categories",
+    "query": []
+  },
+  "event_details": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/eventcontract/details/KXBTC15M-26DEC23",
+    "query": [
+      [
+        "includeAllOutcomes",
+        "true"
+      ]
+    ]
+  },
+  "event_details_short": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/eventcontract/details/KXBTC15M-26DEC23",
+    "query": [
+      [
+        "includeAllOutcomes",
+        "false"
+      ]
+    ]
+  },
+  "event_summary": {
+    "body": {
+      "sortingMode": "VOLUME"
+    },
+    "method": "POST",
+    "path": "/userapigateway/eventcontract/summary",
+    "query": []
+  },
+  "event_summary_filtered": {
+    "body": {
+      "category": "Crypto",
+      "createdWithinDays": 7,
+      "displayResolvedEvents": true,
+      "filters": {
+        "eventSymbols": [
+          "KXBTC15M-26DEC23"
+        ],
+        "frequencies": [
+          "ONE_HOUR",
+          "ONE_DAY"
+        ],
+        "resolutionTimeEnd": "2026-12-20T16:00:00+00:00",
+        "resolutionTimeStart": "2026-12-01T09:30:00+00:00"
+      },
+      "nextToken": "next",
+      "sortingMode": "RECENTLY_ADDED",
+      "subcategory": "BTC"
+    },
+    "method": "POST",
+    "path": "/userapigateway/eventcontract/summary",
+    "query": []
+  },
+  "flatten": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/ACC1/portfolio/v2",
+    "query": []
+  },
+  "get_order": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/ACC1/order/0d2abd8d-3625-4c83-a806-98abf35567cc",
+    "query": []
+  },
+  "history": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/ACC1/history",
+    "query": []
+  },
+  "history_filtered": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/ACC1/history",
+    "query": [
+      [
+        "end",
+        "2026-12-20T16:00:00+00:00"
+      ],
+      [
+        "nextToken",
+        "a+b/c="
+      ],
+      [
+        "pageSize",
+        "25"
+      ],
+      [
+        "start",
+        "2026-12-01T09:30:00+00:00"
+      ]
+    ]
+  },
+  "instrument": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/instruments/BRK.B/EQUITY",
+    "query": []
+  },
+  "instruments": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/instruments",
+    "query": []
+  },
+  "instruments_filtered": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/instruments",
+    "query": [
+      [
+        "fractionalTradingFilter",
+        "BUY_AND_SELL"
+      ],
+      [
+        "fractionalTradingFilter",
+        "LIQUIDATION_ONLY"
+      ],
+      [
+        "optionSpreadTradingFilter",
+        "BUY_AND_SELL"
+      ],
+      [
+        "optionSpreadTradingFilter",
+        "LIQUIDATION_ONLY"
+      ],
+      [
+        "optionTradingFilter",
+        "BUY_AND_SELL"
+      ],
+      [
+        "optionTradingFilter",
+        "LIQUIDATION_ONLY"
+      ],
+      [
+        "tradingFilter",
+        "BUY_AND_SELL"
+      ],
+      [
+        "tradingFilter",
+        "LIQUIDATION_ONLY"
+      ],
+      [
+        "typeFilter",
+        "CRYPTO"
+      ],
+      [
+        "typeFilter",
+        "EQUITY"
+      ]
+    ]
+  },
+  "option_chain": {
+    "body": {
+      "expirationDate": "2026-12-18",
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      }
+    },
+    "method": "POST",
+    "path": "/userapigateway/marketdata/ACC1/option-chain",
+    "query": []
+  },
+  "option_expirations": {
+    "body": {
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      }
+    },
+    "method": "POST",
+    "path": "/userapigateway/marketdata/ACC1/option-expirations",
+    "query": []
+  },
+  "option_greek": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/option-details/ACC1/greeks",
+    "query": [
+      [
+        "osiSymbols",
+        "AAPL261218C00190000"
+      ]
+    ]
+  },
+  "option_greeks": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/option-details/ACC1/greeks",
+    "query": [
+      [
+        "osiSymbols",
+        "AAPL261218C00190000"
+      ],
+      [
+        "osiSymbols",
+        "AAPL261218P00190000"
+      ]
+    ]
+  },
+  "place_amount": {
+    "body": {
+      "amount": "100.00",
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "MARKET"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_bracket": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "limitPrice": "220.00",
+      "orderClass": "BRACKET",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "2.00000",
+      "stopLoss": {
+        "limitPrice": "199.50",
+        "stopPrice": "200.00"
+      },
+      "takeProfit": {
+        "limitPrice": "250.00"
+      }
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_call_credit": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00195000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "-2.50",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "quantity": "3",
+      "type": "LIMIT"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order/multileg",
+    "query": []
+  },
+  "place_call_debit": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00195000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "2.50",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "quantity": "3",
+      "type": "LIMIT"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order/multileg",
+    "query": []
+  },
+  "place_coin": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "BTC",
+        "type": "CRYPTO"
+      },
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "MARKET",
+      "quantity": "0.12345"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_event": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "KXBTC15M-26DEC23-T100",
+        "type": "EVENTCONTRACT"
+      },
+      "limitPrice": "0.44",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "2.00"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_limit_on_close": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "limitPrice": "200.00",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "LIMIT_ON_CLOSE",
+      "quantity": "1.00000"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_limit_until_later": {
+    "body": {
+      "equityMarketSession": "TWENTY_FOUR_HOURS",
+      "expiration": {
+        "expirationTime": "<later>",
+        "timeInForce": "GTD"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "limitPrice": "227.50",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "1.00000",
+      "useMargin": false
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_market": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "MARKET",
+      "quantity": "10.00000"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_market_on_close": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "MARKET_ON_CLOSE",
+      "quantity": "1.00000"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_multileg": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL",
+            "type": "EQUITY"
+          },
+          "ratioQuantity": 100,
+          "side": "BUY"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        }
+      ],
+      "limitPrice": "185.25",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "quantity": "2",
+      "type": "LIMIT",
+      "useMargin": true
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order/multileg",
+    "query": []
+  },
+  "place_oco": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "limitPrice": "250.00",
+      "orderClass": "OCO",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "SELL",
+      "orderType": "LIMIT",
+      "quantity": "2.00000",
+      "stopLoss": {
+        "stopPrice": "200.00"
+      },
+      "takeProfit": {
+        "limitPrice": "250.00"
+      }
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_option": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL261218C00190000",
+        "type": "OPTION"
+      },
+      "limitPrice": "2.50",
+      "openCloseIndicator": "OPEN",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "LIMIT",
+      "quantity": "1.00000"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_oto": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "orderClass": "OTO",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "BUY",
+      "orderType": "MARKET",
+      "quantity": "2.00000",
+      "takeProfit": {
+        "limitPrice": "250.00"
+      }
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_put_credit": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL261218P00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218P00185000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "-2.50",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "quantity": "3",
+      "type": "LIMIT"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order/multileg",
+    "query": []
+  },
+  "place_put_debit": {
+    "body": {
+      "expiration": {
+        "expirationTime": "<later>",
+        "timeInForce": "GTD"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL261218P00185000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218P00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "2.50",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "quantity": "3",
+      "type": "LIMIT"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order/multileg",
+    "query": []
+  },
+  "place_short": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "limitPrice": "230.00",
+      "openCloseIndicator": "OPEN",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "SELL",
+      "orderType": "LIMIT",
+      "quantity": "5.00000"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_stop": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "SELL",
+      "orderType": "STOP",
+      "quantity": "1.00000",
+      "stopPrice": "200.00"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_stop_limit": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "limitPrice": "199.00",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "SELL",
+      "orderType": "STOP_LIMIT",
+      "quantity": "1.00000",
+      "stopPrice": "200.00"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "place_tax_lots": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "instrument": {
+        "symbol": "AAPL",
+        "type": "EQUITY"
+      },
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderSide": "SELL",
+      "orderType": "MARKET",
+      "quantity": "2.50000",
+      "taxLotMatchingInstructions": [
+        {
+          "quantity": "2.5",
+          "taxLotId": "lot-1"
+        }
+      ]
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "portfolio": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/ACC1/portfolio/v2",
+    "query": []
+  },
+  "quotes": {
+    "body": {
+      "instruments": [
+        {
+          "symbol": "AAPL",
+          "type": "EQUITY"
+        },
+        {
+          "symbol": "BTC",
+          "type": "CRYPTO"
+        }
+      ]
+    },
+    "method": "POST",
+    "path": "/userapigateway/marketdata/ACC1/quotes",
+    "query": []
+  },
+  "replace_order": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "limitPrice": "228.00",
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderType": "STOP_LIMIT",
+      "quantity": "3.00000",
+      "requestId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "stopPrice": "229.50"
+    },
+    "method": "PUT",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "replace_order_amount": {
+    "body": {
+      "amount": "50.00",
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "orderId": "0d2abd8d-3625-4c83-a806-98abf35567cc",
+      "orderType": "MARKET",
+      "requestId": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+    },
+    "method": "PUT",
+    "path": "/userapigateway/trading/ACC1/order",
+    "query": []
+  },
+  "search_orders": {
+    "body": {},
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order/search",
+    "query": []
+  },
+  "search_orders_filtered": {
+    "body": {
+      "createdAfter": "2026-12-01T09:30:00+00:00",
+      "createdBefore": "2026-12-20T16:00:00+00:00",
+      "instruments": [
+        {
+          "symbol": "AAPL",
+          "type": "EQUITY"
+        },
+        {
+          "symbol": "BTC",
+          "type": "CRYPTO"
+        }
+      ],
+      "openCloseIndicator": "CLOSE",
+      "securityType": "EQUITY",
+      "side": "SELL",
+      "status": "FILLED"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/order/search",
+    "query": []
+  },
+  "settlement": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/eventcontract/details/KXBTC15M-26DEC23",
+    "query": [
+      [
+        "includeAllOutcomes",
+        "true"
+      ]
+    ]
+  },
+  "strategy_quote": {
+    "body": {
+      "baseSymbol": "AAPL",
+      "equityLeg": {
+        "ratioQuantity": 100,
+        "side": "BUY",
+        "symbol": "AAPL"
+      },
+      "optionLegs": [
+        {
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL",
+          "symbol": "AAPL261218C00190000"
+        }
+      ]
+    },
+    "method": "POST",
+    "path": "/userapigateway/option-details/ACC1/strategy-details/quote",
+    "query": []
+  },
+  "strikes_credit": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218C00195000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "-2.50",
+      "orderType": "LIMIT",
+      "quantity": "1"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/multi-leg",
+    "query": []
+  },
+  "strikes_debit": {
+    "body": {
+      "expiration": {
+        "timeInForce": "DAY"
+      },
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "AAPL261218P00190000",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "BUY"
+        },
+        {
+          "instrument": {
+            "symbol": "AAPL261218P00185500",
+            "type": "OPTION"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 1,
+          "side": "SELL"
+        }
+      ],
+      "limitPrice": "3.00",
+      "orderType": "LIMIT",
+      "quantity": "1"
+    },
+    "method": "POST",
+    "path": "/userapigateway/trading/ACC1/preflight/multi-leg",
+    "query": []
+  },
+  "tax_lots": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/ACC1/taxlots/unrealized",
+    "query": []
+  },
+  "tax_lots_csv": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/ACC1/taxlots/csv/unrealized",
+    "query": []
+  },
+  "tax_lots_symbol": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/ACC1/taxlots/unrealized/AAPL",
+    "query": []
+  },
+  "tax_lots_symbol_price": {
+    "body": null,
+    "method": "GET",
+    "path": "/userapigateway/trading/ACC1/taxlots/unrealized/AAPL",
+    "query": [
+      [
+        "price",
+        "201.5"
+      ]
+    ]
+  }
+}

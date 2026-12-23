@@ -1,0 +1,5 @@
+{
+  "all": "wss://api.public.com/userapigateway?accountIds=*&channels=trade",
+  "one": "wss://api.public.com/userapigateway?accountIds=ACC1&channels=order,trade",
+  "two": "wss://api.public.com/userapigateway?accountIds=A1,B2&channels=order"
+}

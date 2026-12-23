@@ -1,0 +1,1152 @@
+{
+  "Account": [
+    {
+      "accountId": "some accountId",
+      "accountType": "BROKERAGE",
+      "brokerageAccountType": "CASH",
+      "optionsLevel": "NONE",
+      "tradePermissions": "BUY_AND_SELL"
+    }
+  ],
+  "Bars": [
+    {
+      "afterMarket": {
+        "bars": [
+          {
+            "close": "1.25",
+            "gainAmount": "1.25",
+            "gainPercentage": "1.25",
+            "high": "1.25",
+            "low": "1.25",
+            "open": "1.25",
+            "timestamp": "some timestamp",
+            "value": "1.25",
+            "volume": "1.25"
+          }
+        ],
+        "expectedBars": 3
+      },
+      "lastRegularTradingSessionClose": {
+        "change": "1.25",
+        "close": "1.25",
+        "closeDate": "2026-12-18",
+        "percentChange": "1.25"
+      },
+      "leadingFill": {
+        "count": 3,
+        "endTimestamp": "some endTimestamp",
+        "includedInTotalExpectedBars": true,
+        "startTimestamp": "some startTimestamp",
+        "value": "1.25"
+      },
+      "period": "some period",
+      "postMarketOvernight": {
+        "bars": [
+          {
+            "close": "1.25",
+            "gainAmount": "1.25",
+            "gainPercentage": "1.25",
+            "high": "1.25",
+            "low": "1.25",
+            "open": "1.25",
+            "timestamp": "some timestamp",
+            "value": "1.25",
+            "volume": "1.25"
+          }
+        ],
+        "expectedBars": 3
+      },
+      "preMarket": {
+        "bars": [
+          {
+            "close": "1.25",
+            "gainAmount": "1.25",
+            "gainPercentage": "1.25",
+            "high": "1.25",
+            "low": "1.25",
+            "open": "1.25",
+            "timestamp": "some timestamp",
+            "value": "1.25",
+            "volume": "1.25"
+          }
+        ],
+        "expectedBars": 3
+      },
+      "preMarketOvernight": {
+        "bars": [
+          {
+            "close": "1.25",
+            "gainAmount": "1.25",
+            "gainPercentage": "1.25",
+            "high": "1.25",
+            "low": "1.25",
+            "open": "1.25",
+            "timestamp": "some timestamp",
+            "value": "1.25",
+            "volume": "1.25"
+          }
+        ],
+        "expectedBars": 3
+      },
+      "previousClosePrice": "1.25",
+      "regularMarket": {
+        "bars": [
+          {
+            "close": "1.25",
+            "gainAmount": "1.25",
+            "gainPercentage": "1.25",
+            "high": "1.25",
+            "low": "1.25",
+            "open": "1.25",
+            "timestamp": "some timestamp",
+            "value": "1.25",
+            "volume": "1.25"
+          }
+        ],
+        "expectedBars": 3
+      },
+      "symbol": "some symbol",
+      "totalExpectedBars": 3,
+      "totalGainLoss": "1.25",
+      "totalGainLossPercentage": "1.25"
+    }
+  ],
+  "Bond": [
+    {
+      "accruedInterest": "some accruedInterest",
+      "bondStatus": "some bondStatus",
+      "bondType": "some bondType",
+      "callable": true,
+      "countryDomicile": "some countryDomicile",
+      "countryIssue": "some countryIssue",
+      "coupon": "some coupon",
+      "couponFrequency": "some couponFrequency",
+      "currentPrice": "some currentPrice",
+      "currentYield": "some currentYield",
+      "cusip": "some cusip",
+      "daysUntilMaturity": 3,
+      "description": "some description",
+      "descriptionShort": "some descriptionShort",
+      "issueDate": "2026-12-18",
+      "issuePrice": "some issuePrice",
+      "issueSize": "some issueSize",
+      "issuer": "some issuer",
+      "issuerSymbol": "some issuerSymbol",
+      "liquidityRating": "some liquidityRating",
+      "maturityDate": "2026-12-18",
+      "minimumOrderIncrement": "some minimumOrderIncrement",
+      "minimumOrderSize": "some minimumOrderSize",
+      "nextCallDate": "2026-12-18",
+      "nextCallPrice": "some nextCallPrice",
+      "nextCouponDate": "2026-12-18",
+      "parValue": "some parValue",
+      "partialPar": true,
+      "perpetual": true,
+      "rating": "some rating",
+      "ratingCategory": "some ratingCategory",
+      "seniority": "some seniority",
+      "spCreditwatch": "some spCreditwatch",
+      "spCreditwatchDate": "2026-12-18",
+      "spOutlook": "some spOutlook",
+      "spOutlookDate": "2026-12-18",
+      "symbol": "some symbol",
+      "treasuryDuration": "some treasuryDuration",
+      "treasurySubtype": "some treasurySubtype"
+    }
+  ],
+  "BondPage": [
+    {
+      "content": [
+        {
+          "accruedInterest": "some accruedInterest",
+          "bondStatus": "some bondStatus",
+          "bondType": "some bondType",
+          "callable": true,
+          "countryDomicile": "some countryDomicile",
+          "countryIssue": "some countryIssue",
+          "coupon": "some coupon",
+          "couponFrequency": "some couponFrequency",
+          "currentPrice": "some currentPrice",
+          "currentYield": "some currentYield",
+          "cusip": "some cusip",
+          "daysUntilMaturity": 3,
+          "description": "some description",
+          "descriptionShort": "some descriptionShort",
+          "issueDate": "2026-12-18",
+          "issuePrice": "some issuePrice",
+          "issueSize": "some issueSize",
+          "issuer": "some issuer",
+          "issuerSymbol": "some issuerSymbol",
+          "liquidityRating": "some liquidityRating",
+          "maturityDate": "2026-12-18",
+          "minimumOrderIncrement": "some minimumOrderIncrement",
+          "minimumOrderSize": "some minimumOrderSize",
+          "nextCallDate": "2026-12-18",
+          "nextCallPrice": "some nextCallPrice",
+          "nextCouponDate": "2026-12-18",
+          "parValue": "some parValue",
+          "partialPar": true,
+          "perpetual": true,
+          "rating": "some rating",
+          "ratingCategory": "some ratingCategory",
+          "seniority": "some seniority",
+          "spCreditwatch": "some spCreditwatch",
+          "spCreditwatchDate": "2026-12-18",
+          "spOutlook": "some spOutlook",
+          "spOutlookDate": "2026-12-18",
+          "symbol": "some symbol",
+          "treasuryDuration": "some treasuryDuration",
+          "treasurySubtype": "some treasurySubtype"
+        }
+      ],
+      "empty": true,
+      "first": true,
+      "last": true,
+      "number": 3,
+      "numberOfElements": 3,
+      "pageable": {
+        "offset": 3,
+        "pageNumber": 3,
+        "pageSize": 3,
+        "paged": true,
+        "sort": {
+          "empty": true,
+          "sorted": true,
+          "unsorted": true
+        },
+        "unpaged": true
+      },
+      "size": 3,
+      "sort": {
+        "empty": true,
+        "sorted": true,
+        "unsorted": true
+      },
+      "totalElements": 3,
+      "totalPages": 3
+    }
+  ],
+  "EventCategory": [
+    {
+      "category": "some category",
+      "eventFrequency": {
+        "frequencies": [
+          "ALL"
+        ],
+        "show": true
+      },
+      "subcategories": [
+        "some subcategories"
+      ]
+    }
+  ],
+  "EventCharts": [
+    {
+      "charts": [
+        {
+          "bars": [
+            {
+              "close": "1.25",
+              "gainAmount": "1.25",
+              "gainPercentage": "1.25",
+              "high": "1.25",
+              "low": "1.25",
+              "open": "1.25",
+              "timestamp": "some timestamp",
+              "value": "1.25",
+              "volume": "1.25"
+            }
+          ],
+          "currentPrice": "1.25",
+          "previousClosePrice": "1.25",
+          "symbol": "some symbol",
+          "totalGainLoss": "1.25",
+          "totalGainLossPercentage": "1.25"
+        }
+      ],
+      "period": "some period"
+    }
+  ],
+  "EventDetails": [
+    {
+      "category": "some category",
+      "cftcContract": {
+        "contractTermsUrl": "some contractTermsUrl",
+        "prohibitions": [
+          "some prohibitions"
+        ],
+        "resolutionSources": [
+          {
+            "name": "some name",
+            "url": "some url"
+          }
+        ]
+      },
+      "eventSymbol": "some eventSymbol",
+      "exchange": "EXCHANGE_UNSPECIFIED",
+      "halted": true,
+      "outcomeCount": 3,
+      "outcomes": [
+        {
+          "contracts": [
+            {
+              "ask": "1.25",
+              "bid": "1.25",
+              "dailyGainPercentage": "1.25",
+              "dailyGainValue": "1.25",
+              "last": "1.25",
+              "openInterest": "1.25",
+              "predictedOutcome": "YES",
+              "probability": "1.25",
+              "symbol": "some symbol"
+            }
+          ],
+          "floorStrike": "1.25",
+          "outcomeId": "some outcomeId",
+          "rules": "some rules",
+          "settledOutcome": "SETTLED_OUTCOME_UNSPECIFIED",
+          "state": "STATE_UNSPECIFIED",
+          "timeline": {
+            "closeTime": "2026-12-18T15:30:00Z",
+            "expectedExpirationTime": "2026-12-18T15:30:00Z",
+            "latestExpirationTime": "2026-12-18T15:30:00Z",
+            "openTime": "2026-12-18T15:30:00Z",
+            "settlementDelaySeconds": 3,
+            "settlementTime": "2026-12-18T15:30:00Z"
+          },
+          "title": "some title",
+          "trading": "BUY_AND_SELL",
+          "volume": "1.25"
+        }
+      ],
+      "resolved": true,
+      "subcategories": [
+        "some subcategories"
+      ],
+      "title": "some title",
+      "volume": "1.25"
+    }
+  ],
+  "EventPage": [
+    {
+      "content": [
+        {
+          "category": "some category",
+          "eventSymbol": "some eventSymbol",
+          "halted": true,
+          "resolutionTime": "2026-12-18T15:30:00Z",
+          "resolved": true,
+          "subcategories": [
+            "some subcategories"
+          ],
+          "symbols": [
+            "some symbols"
+          ],
+          "title": "some title",
+          "volume": "1.25"
+        }
+      ],
+      "nextToken": "some nextToken"
+    }
+  ],
+  "HistoryPage": [
+    {
+      "end": "2026-12-18T15:30:00Z",
+      "nextToken": "some nextToken",
+      "pageSize": 3,
+      "start": "2026-12-18T15:30:00Z",
+      "transactions": [
+        {
+          "accountNumber": "some accountNumber",
+          "description": "some description",
+          "direction": "INCOMING",
+          "fees": "1.25",
+          "id": "some id",
+          "netAmount": "1.25",
+          "principalAmount": "1.25",
+          "quantity": "1.25",
+          "securityType": "EQUITY",
+          "side": "BUY",
+          "subType": "DEPOSIT",
+          "symbol": "some symbol",
+          "timestamp": "2026-12-18T15:30:00Z",
+          "type": "TRADE"
+        }
+      ]
+    }
+  ],
+  "InstrumentInfo": [
+    {
+      "exchangeName": "some exchangeName",
+      "fractionalTrading": "BUY_AND_SELL",
+      "hardToBorrowPercentageRate": "1.25",
+      "instrument": {
+        "symbol": "some symbol",
+        "type": "ALT"
+      },
+      "instrumentDetails": {
+        "hasOutstanding": true,
+        "payloadType": "some payloadType"
+      },
+      "optionContractPriceIncrements": {
+        "incrementAbove3": "1.25",
+        "incrementBelow3": "1.25"
+      },
+      "optionSpreadTrading": "BUY_AND_SELL",
+      "optionTrading": "BUY_AND_SELL",
+      "shortingAvailability": "NOT_SHORTABLE",
+      "trading": "BUY_AND_SELL"
+    },
+    {
+      "exchangeName": "some exchangeName",
+      "fractionalTrading": "BUY_AND_SELL",
+      "hardToBorrowPercentageRate": "1.25",
+      "instrument": {
+        "symbol": "some symbol",
+        "type": "ALT"
+      },
+      "instrumentDetails": {
+        "cryptoPricePrecision": 3,
+        "cryptoQuantityPrecision": 3,
+        "payloadType": "some payloadType",
+        "tradableInNewYork": true
+      },
+      "optionContractPriceIncrements": {
+        "incrementAbove3": "1.25",
+        "incrementBelow3": "1.25"
+      },
+      "optionSpreadTrading": "BUY_AND_SELL",
+      "optionTrading": "BUY_AND_SELL",
+      "shortingAvailability": "NOT_SHORTABLE",
+      "trading": "BUY_AND_SELL"
+    }
+  ],
+  "LiveOrder": [
+    {
+      "accountNumber": "some accountNumber",
+      "averagePrice": "1.25",
+      "bracketId": "some bracketId",
+      "cancellable": true,
+      "commission": "1.25",
+      "createdAt": "2026-12-18T15:30:00Z",
+      "editable": true,
+      "editedAt": "2026-12-18T15:30:00Z",
+      "effective": true,
+      "expiration": {
+        "expirationTime": "2026-12-18T15:30:00Z",
+        "timeInForce": "DAY"
+      },
+      "fees": "1.25",
+      "filledQuantity": "1.25",
+      "highWatermark": "1.25",
+      "instrument": {
+        "symbol": "some symbol",
+        "type": "ALT"
+      },
+      "lastModified": "2026-12-18T15:30:00Z",
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "some symbol",
+            "type": "EQUITY"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 3,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "1.25",
+      "notionalValue": "1.25",
+      "openCloseIndicator": "OPEN",
+      "orderId": "some orderId",
+      "quantity": "1.25",
+      "rebate": "1.25",
+      "rejectReason": "some rejectReason",
+      "session": "CORE",
+      "side": "BUY",
+      "status": "NEW",
+      "stopPrice": "1.25",
+      "trailingStop": {
+        "limitOffset": "1.25",
+        "type": "AMOUNT",
+        "value": "1.25"
+      },
+      "type": "MARKET",
+      "version": 3
+    }
+  ],
+  "LiveTrade": [
+    {
+      "accountNumber": "some accountNumber",
+      "commission": "1.25",
+      "fees": "1.25",
+      "instrument": {
+        "symbol": "some symbol",
+        "type": "ALT"
+      },
+      "marketIdentificationCode": "some marketIdentificationCode",
+      "orderId": "some orderId",
+      "originalTradeId": "some originalTradeId",
+      "price": "1.25",
+      "quantity": "1.25",
+      "rebate": "1.25",
+      "side": "BUY",
+      "status": "NEW",
+      "timestamp": "2026-12-18T15:30:00Z",
+      "tradeId": "some tradeId"
+    }
+  ],
+  "MultiLegEstimate": [
+    {
+      "baseSymbol": "some baseSymbol",
+      "buyingPowerRequirement": "1.25",
+      "estimatedCommission": "1.25",
+      "estimatedCost": "1.25",
+      "estimatedIndexOptionFee": "1.25",
+      "estimatedProceeds": "1.25",
+      "estimatedQuantity": "1.25",
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "some symbol",
+            "type": "ALT"
+          },
+          "openCloseIndicator": "OPEN",
+          "optionDetails": {
+            "baseSymbol": "some baseSymbol",
+            "optionExpireDate": "2026-12-18",
+            "strikePrice": "1.25",
+            "type": "CALL"
+          },
+          "ratioQuantity": 3,
+          "side": "BUY"
+        }
+      ],
+      "marginImpact": {
+        "initialMarginRequirement": "1.25",
+        "marginUsageImpact": "some marginUsageImpact"
+      },
+      "marginRequirement": {
+        "longInitialRequirement": "1.25",
+        "longMaintenanceRequirement": "1.25"
+      },
+      "orderValue": "1.25",
+      "priceIncrement": {
+        "currentIncrement": "1.25",
+        "incrementAbove3": "1.25",
+        "incrementBelow3": "1.25"
+      },
+      "regulatoryFees": {
+        "catFee": "1.25",
+        "exchangeFee": "1.25",
+        "occFee": "1.25",
+        "orfFee": "1.25",
+        "secFee": "1.25",
+        "tafFee": "1.25"
+      },
+      "strategyName": "some strategyName"
+    }
+  ],
+  "OptionChain": [
+    {
+      "baseSymbol": "some baseSymbol",
+      "calls": [
+        {
+          "ask": "1.25",
+          "askSize": 3,
+          "askTimestamp": "2026-12-18T15:30:00Z",
+          "bid": "1.25",
+          "bidSize": 3,
+          "bidTimestamp": "2026-12-18T15:30:00Z",
+          "bondDetails": {
+            "askMarkup": "1.25",
+            "askMinSize": "1.25",
+            "bidMarkup": "1.25",
+            "bidMinSize": "1.25",
+            "minBuyAmount": "1.25",
+            "minBuyIncrementAmount": "1.25",
+            "suggestedBuyPrice": "1.25",
+            "suggestedSellPrice": "1.25"
+          },
+          "instrument": {
+            "symbol": "some symbol",
+            "type": "ALT"
+          },
+          "last": "1.25",
+          "lastTimestamp": "2026-12-18T15:30:00Z",
+          "oneDayChange": {
+            "change": "1.25",
+            "percentChange": "1.25"
+          },
+          "openInterest": 3,
+          "optionDetails": {
+            "greeks": {
+              "delta": "1.25",
+              "gamma": "1.25",
+              "impliedVolatility": "1.25",
+              "rho": "1.25",
+              "theta": "1.25",
+              "vega": "1.25"
+            },
+            "midPrice": "1.25",
+            "strikePrice": "1.25"
+          },
+          "outcome": "SUCCESS",
+          "previousClose": "1.25",
+          "volume": 3
+        }
+      ],
+      "puts": [
+        {
+          "ask": "1.25",
+          "askSize": 3,
+          "askTimestamp": "2026-12-18T15:30:00Z",
+          "bid": "1.25",
+          "bidSize": 3,
+          "bidTimestamp": "2026-12-18T15:30:00Z",
+          "bondDetails": {
+            "askMarkup": "1.25",
+            "askMinSize": "1.25",
+            "bidMarkup": "1.25",
+            "bidMinSize": "1.25",
+            "minBuyAmount": "1.25",
+            "minBuyIncrementAmount": "1.25",
+            "suggestedBuyPrice": "1.25",
+            "suggestedSellPrice": "1.25"
+          },
+          "instrument": {
+            "symbol": "some symbol",
+            "type": "ALT"
+          },
+          "last": "1.25",
+          "lastTimestamp": "2026-12-18T15:30:00Z",
+          "oneDayChange": {
+            "change": "1.25",
+            "percentChange": "1.25"
+          },
+          "openInterest": 3,
+          "optionDetails": {
+            "greeks": {
+              "delta": "1.25",
+              "gamma": "1.25",
+              "impliedVolatility": "1.25",
+              "rho": "1.25",
+              "theta": "1.25",
+              "vega": "1.25"
+            },
+            "midPrice": "1.25",
+            "strikePrice": "1.25"
+          },
+          "outcome": "SUCCESS",
+          "previousClose": "1.25",
+          "volume": 3
+        }
+      ]
+    }
+  ],
+  "OptionExpirations": [
+    {
+      "baseSymbol": "some baseSymbol",
+      "expirations": [
+        "2026-12-18"
+      ]
+    }
+  ],
+  "OptionGreeks": [
+    {
+      "greeks": {
+        "delta": "1.25",
+        "gamma": "1.25",
+        "impliedVolatility": "1.25",
+        "rho": "1.25",
+        "theta": "1.25",
+        "vega": "1.25"
+      },
+      "symbol": "some symbol"
+    }
+  ],
+  "Order": [
+    {
+      "averagePrice": "1.25",
+      "bracketId": "some bracketId",
+      "closedAt": "2026-12-18T15:30:00Z",
+      "createdAt": "2026-12-18T15:30:00Z",
+      "equityMarketSession": "REGULAR",
+      "expiration": {
+        "expirationTime": "2026-12-18T15:30:00Z",
+        "timeInForce": "DAY"
+      },
+      "filledAt": "2026-12-18T15:30:00Z",
+      "filledQuantity": "1.25",
+      "highWatermark": "1.25",
+      "instrument": {
+        "symbol": "some symbol",
+        "type": "ALT"
+      },
+      "lastModified": "2026-12-18T15:30:00Z",
+      "legs": [
+        {
+          "instrument": {
+            "symbol": "some symbol",
+            "type": "EQUITY"
+          },
+          "openCloseIndicator": "OPEN",
+          "ratioQuantity": 3,
+          "side": "BUY"
+        }
+      ],
+      "limitPrice": "1.25",
+      "notionalValue": "1.25",
+      "openCloseIndicator": "OPEN",
+      "orderId": "some orderId",
+      "quantity": "1.25",
+      "rejectReason": "some rejectReason",
+      "replacedAt": "2026-12-18T15:30:00Z",
+      "side": "BUY",
+      "status": "NEW",
+      "stopPrice": "1.25",
+      "trades": [
+        {
+          "instrument": {
+            "symbol": "some symbol",
+            "type": "ALT"
+          },
+          "marketIdentificationCode": "some marketIdentificationCode",
+          "price": "1.25",
+          "quantity": "1.25",
+          "side": "BUY",
+          "timestamp": "2026-12-18T15:30:00Z",
+          "tradeId": "some tradeId"
+        }
+      ],
+      "trailingStop": {
+        "limitOffset": "1.25",
+        "type": "AMOUNT",
+        "value": "1.25"
+      },
+      "type": "MARKET"
+    }
+  ],
+  "OrderEstimate": [
+    {
+      "buyingPowerRequirement": "1.25",
+      "cusip": "some cusip",
+      "estimatedCommission": "1.25",
+      "estimatedCost": "1.25",
+      "estimatedExecutionFee": "1.25",
+      "estimatedIndexOptionFee": "1.25",
+      "estimatedOrderRebate": {
+        "estimatedOptionRebate": "1.25",
+        "optionRebatePercent": 3,
+        "perContractRebate": "1.25"
+      },
+      "estimatedProceeds": "1.25",
+      "estimatedQuantity": "1.25",
+      "instrument": {
+        "symbol": "some symbol",
+        "type": "ALT"
+      },
+      "marginImpact": {
+        "initialMarginRequirement": "1.25",
+        "marginUsageImpact": "some marginUsageImpact"
+      },
+      "marginRequirement": {
+        "longInitialRequirement": "1.25",
+        "longMaintenanceRequirement": "1.25"
+      },
+      "optionDetails": {
+        "baseSymbol": "some baseSymbol",
+        "optionExpireDate": "2026-12-18",
+        "strikePrice": "1.25",
+        "type": "CALL"
+      },
+      "orderValue": "1.25",
+      "priceIncrement": {
+        "currentIncrement": "1.25",
+        "incrementAbove3": "1.25",
+        "incrementBelow3": "1.25"
+      },
+      "regulatoryFees": {
+        "catFee": "1.25",
+        "exchangeFee": "1.25",
+        "occFee": "1.25",
+        "orfFee": "1.25",
+        "secFee": "1.25",
+        "tafFee": "1.25"
+      },
+      "rootOptionSymbol": "some rootOptionSymbol",
+      "rootSymbol": "some rootSymbol",
+      "shortSelling": {
+        "availability": "NOT_SHORTABLE",
+        "hardToBorrowPercentageRate": "1.25",
+        "initialMarginRequirementPercentage": "1.25",
+        "maintenanceMarginRequirementPercentage": "1.25",
+        "maxQuantityForLocate": 3,
+        "uptickRule": "TRIGGERED"
+      }
+    }
+  ],
+  "Portfolio": [
+    {
+      "accountId": "some accountId",
+      "accountType": "BROKERAGE",
+      "availableToWithdraw": {
+        "availableToWithdraw": "1.25",
+        "cashOnlyAvailableToWithdraw": "1.25"
+      },
+      "buyingPower": {
+        "buyingPower": "1.25",
+        "cashOnlyBuyingPower": "1.25",
+        "dayTradeBuyingPower": "1.25",
+        "optionsBuyingPower": "1.25"
+      },
+      "cash": "1.25",
+      "equity": [
+        {
+          "percentageOfPortfolio": "1.25",
+          "type": "CASH",
+          "value": "1.25"
+        }
+      ],
+      "orders": [
+        {
+          "averagePrice": "1.25",
+          "bracketId": "some bracketId",
+          "closedAt": "2026-12-18T15:30:00Z",
+          "createdAt": "2026-12-18T15:30:00Z",
+          "expiration": {
+            "expirationTime": "2026-12-18T15:30:00Z",
+            "timeInForce": "DAY"
+          },
+          "filledQuantity": "1.25",
+          "highWatermark": "1.25",
+          "instrument": {
+            "symbol": "some symbol",
+            "type": "ALT"
+          },
+          "legs": [
+            {
+              "instrument": {
+                "symbol": "some symbol",
+                "type": "EQUITY"
+              },
+              "openCloseIndicator": "OPEN",
+              "ratioQuantity": 3,
+              "side": "BUY"
+            }
+          ],
+          "limitPrice": "1.25",
+          "notionalValue": "1.25",
+          "openCloseIndicator": "OPEN",
+          "orderId": "some orderId",
+          "quantity": "1.25",
+          "rejectReason": "some rejectReason",
+          "side": "BUY",
+          "status": "NEW",
+          "stopPrice": "1.25",
+          "trailingStop": {
+            "limitOffset": "1.25",
+            "type": "AMOUNT",
+            "value": "1.25"
+          },
+          "type": "MARKET"
+        }
+      ],
+      "positions": [
+        {
+          "costBasis": {
+            "gainPercentage": "1.25",
+            "gainValue": "1.25",
+            "lastUpdate": "2026-12-18T15:30:00Z",
+            "totalCost": "1.25",
+            "unitCost": "1.25"
+          },
+          "currentValue": "1.25",
+          "instrument": {
+            "name": "some name",
+            "symbol": "some symbol",
+            "type": "ALT"
+          },
+          "instrumentGain": {
+            "gainPercentage": "1.25",
+            "gainValue": "1.25",
+            "timestamp": "2026-12-18T15:30:00Z"
+          },
+          "lastPrice": {
+            "lastPrice": "1.25",
+            "timestamp": "2026-12-18T15:30:00Z"
+          },
+          "openedAt": "2026-12-18T15:30:00Z",
+          "percentOfPortfolio": "1.25",
+          "positionDailyGain": {
+            "gainPercentage": "1.25",
+            "gainValue": "1.25",
+            "timestamp": "2026-12-18T15:30:00Z"
+          },
+          "quantity": "1.25",
+          "strategyIds": [
+            "some strategyIds"
+          ]
+        }
+      ],
+      "strategies": [
+        {
+          "costBasis": {
+            "gainPercentage": "1.25",
+            "gainValue": "1.25",
+            "lastUpdate": "2026-12-18T15:30:00Z",
+            "totalCost": "1.25",
+            "unitCost": "1.25"
+          },
+          "currentValue": "1.25",
+          "displayName": "some displayName",
+          "lastPrice": {
+            "lastPrice": "1.25",
+            "timestamp": "2026-12-18T15:30:00Z"
+          },
+          "optionLegs": [
+            {
+              "positionType": "some positionType",
+              "ratioQuantity": "1.25",
+              "symbol": "some symbol"
+            }
+          ],
+          "percentOfPortfolio": "1.25",
+          "positionDailyGain": {
+            "gainPercentage": "1.25",
+            "gainValue": "1.25",
+            "timestamp": "2026-12-18T15:30:00Z"
+          },
+          "quantity": "1.25",
+          "strategyId": "some strategyId"
+        }
+      ],
+      "totalAccountValue": "1.25"
+    }
+  ],
+  "Quote": [
+    {
+      "ask": "1.25",
+      "askSize": 3,
+      "askTimestamp": "2026-12-18T15:30:00Z",
+      "bid": "1.25",
+      "bidSize": 3,
+      "bidTimestamp": "2026-12-18T15:30:00Z",
+      "bondDetails": {
+        "askMarkup": "1.25",
+        "askMinSize": "1.25",
+        "bidMarkup": "1.25",
+        "bidMinSize": "1.25",
+        "minBuyAmount": "1.25",
+        "minBuyIncrementAmount": "1.25",
+        "suggestedBuyPrice": "1.25",
+        "suggestedSellPrice": "1.25"
+      },
+      "instrument": {
+        "symbol": "some symbol",
+        "type": "ALT"
+      },
+      "last": "1.25",
+      "lastTimestamp": "2026-12-18T15:30:00Z",
+      "oneDayChange": {
+        "change": "1.25",
+        "percentChange": "1.25"
+      },
+      "openInterest": 3,
+      "optionDetails": {
+        "greeks": {
+          "delta": "1.25",
+          "gamma": "1.25",
+          "impliedVolatility": "1.25",
+          "rho": "1.25",
+          "theta": "1.25",
+          "vega": "1.25"
+        },
+        "midPrice": "1.25",
+        "strikePrice": "1.25"
+      },
+      "outcome": "SUCCESS",
+      "previousClose": "1.25",
+      "volume": 3
+    }
+  ],
+  "StrategyQuote": [
+    {
+      "ask": "1.25",
+      "bid": "1.25",
+      "debitCredit": "DEBIT",
+      "equityQuote": {
+        "instrument": {
+          "baseSymbol": "some baseSymbol",
+          "expirationDate": "2026-12-18",
+          "strikePrice": "1.25",
+          "symbol": "some symbol",
+          "type": "CALL"
+        },
+        "openCloseIndicator": "OPEN",
+        "quote": {
+          "ask": "1.25",
+          "askCollar": "1.25",
+          "askSize": "1.25",
+          "bid": "1.25",
+          "bidCollar": "1.25",
+          "bidSize": "1.25",
+          "buyCollar": "1.25",
+          "collarPercentage": "1.25",
+          "detail": {
+            "askMarkup": "1.25",
+            "askMinSize": "1.25",
+            "bidMarkup": "1.25",
+            "bidMinSize": "1.25",
+            "type": "some type"
+          },
+          "last": "1.25",
+          "openInterest": 3,
+          "sellCollar": "1.25",
+          "signature": "some signature",
+          "symbol": "some symbol",
+          "timestamp": "2026-12-18T15:30:00Z",
+          "tradingHalted": true,
+          "uptickRule": "TRIGGERED"
+        },
+        "ratioQuantity": 3,
+        "side": "BUY"
+      },
+      "expirationDate": "2026-12-18",
+      "mark": "1.25",
+      "price": "1.25",
+      "strategyLegs": [
+        {
+          "instrument": {
+            "baseSymbol": "some baseSymbol",
+            "expirationDate": "2026-12-18",
+            "strikePrice": "1.25",
+            "symbol": "some symbol",
+            "type": "CALL"
+          },
+          "openCloseIndicator": "OPEN",
+          "quote": {
+            "ask": "1.25",
+            "askCollar": "1.25",
+            "askSize": "1.25",
+            "bid": "1.25",
+            "bidCollar": "1.25",
+            "bidSize": "1.25",
+            "buyCollar": "1.25",
+            "collarPercentage": "1.25",
+            "detail": {
+              "askMarkup": "1.25",
+              "askMinSize": "1.25",
+              "bidMarkup": "1.25",
+              "bidMinSize": "1.25",
+              "type": "some type"
+            },
+            "last": "1.25",
+            "openInterest": 3,
+            "sellCollar": "1.25",
+            "signature": "some signature",
+            "symbol": "some symbol",
+            "timestamp": "2026-12-18T15:30:00Z",
+            "tradingHalted": true,
+            "uptickRule": "TRIGGERED"
+          },
+          "ratioQuantity": 3,
+          "side": "BUY"
+        }
+      ],
+      "strategyName": "some strategyName"
+    }
+  ],
+  "TaxLotDetails": [
+    {
+      "asOf": "2026-12-18",
+      "companyName": "some companyName",
+      "details": {
+        "expirationDate": "2026-12-18",
+        "optionType": "CALL",
+        "payloadType": "some payloadType",
+        "rootSymbol": "some rootSymbol",
+        "strikePrice": "1.25"
+      },
+      "lots": [
+        {
+          "costBasis": "1.25",
+          "currentPrice": "1.25",
+          "currentValue": "1.25",
+          "gainLoss": "1.25",
+          "longTermGainLoss": "1.25",
+          "lotSelectionId": "some lotSelectionId",
+          "openBuyPrice": "1.25",
+          "openDate": "2026-12-18",
+          "outOfDateStatus": {
+            "description": {
+              "body": "some body",
+              "header": "some header"
+            },
+            "order": {
+              "description": "some description",
+              "id": "some id"
+            },
+            "type": "PRE_EXISTING_OPEN_ORDER_ON_SYMBOL"
+          },
+          "quantity": "1.25",
+          "shortTermGainLoss": "1.25",
+          "term": "some term",
+          "unitCost": "1.25",
+          "washSale": true
+        }
+      ],
+      "symbol": "some symbol"
+    }
+  ],
+  "TaxLotFile": [
+    {
+      "base64Data": "some base64Data",
+      "fileName": "some fileName"
+    }
+  ],
+  "TaxLotSummary": [
+    {
+      "asOf": "2026-12-18",
+      "longTerm": "1.25",
+      "lots": [
+        {
+          "accountNumber": "some accountNumber",
+          "companyName": "some companyName",
+          "costBasis": "1.25",
+          "currentPrice": "1.25",
+          "currentValue": "1.25",
+          "cusip": "some cusip",
+          "details": {
+            "expirationDate": "2026-12-18",
+            "optionType": "CALL",
+            "payloadType": "some payloadType",
+            "rootSymbol": "some rootSymbol",
+            "strikePrice": "1.25"
+          },
+          "gainLoss": "1.25",
+          "longTermGainLoss": "1.25",
+          "lotSelectionId": "some lotSelectionId",
+          "outOfDateStatus": {
+            "description": {
+              "body": "some body",
+              "header": "some header"
+            },
+            "order": {
+              "description": "some description",
+              "id": "some id"
+            },
+            "type": "PRE_EXISTING_OPEN_ORDER_ON_SYMBOL"
+          },
+          "quantity": "1.25",
+          "shortTermGainLoss": "1.25",
+          "symbol": "some symbol",
+          "unitCost": "1.25"
+        }
+      ],
+      "shortTerm": "1.25",
+      "sixtyFortyTerm": "1.25",
+      "totalProfitLoss": "1.25"
+    }
+  ]
+}

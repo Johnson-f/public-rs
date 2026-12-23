@@ -1,18 +1,17 @@
-use std::fmt;
-use std::sync::Arc;
-use std::time::Duration;
+use std::{fmt, sync::Arc, time::Duration};
 
 use reqwest::Method;
 use secrecy::{ExposeSecret, SecretString};
 use serde::de::DeserializeOwned;
-use serde_json::Value;
+use sonic_rs::Value;
+use url::Url;
 
-use crate::auth::Auth;
-use crate::config::Config;
-use crate::error::{Error, Result};
-use crate::http::{Http, Request};
+use crate::{
+    error::{Error, Result},
+    http::{Auth, Config, Http, Query, Request, Sent, decode},
+};
 
-/// Reads accounts and prices from Public.com. Cloning is cheap, and clones
+/// Talks to Public.com. Cloning is cheap, and clones
 /// share the same sign-in.
 #[derive(Clone)]
 pub struct PublicClient {
@@ -21,6 +20,7 @@ pub struct PublicClient {
 }
 
 struct Shared {
+    base_url: Url,
     http: Http,
     auth: Auth,
 }
@@ -55,46 +55,110 @@ impl PublicClient {
     }
 
     pub(crate) async fn get<T: DeserializeOwned>(&self, path: &[&str]) -> Result<T> {
-        self.request(Request {
-            method: Method::GET,
-            path,
-            body: None,
-        })
-        .await
+        self.get_with(path, Query::default()).await
     }
 
-    /// For lookups that Public serves over POST. They are retried like a GET.
+    pub(crate) async fn get_with<T: DeserializeOwned>(
+        &self,
+        path: &[&str],
+        query: Query,
+    ) -> Result<T> {
+        let request = Request {
+            method: Method::GET,
+            path,
+            query,
+            body: None,
+        };
+        decode(&self.send(&request).await.result?)
+    }
+
+    /// For lookups that Public serves over POST.
     pub(crate) async fn post_lookup<T: DeserializeOwned>(
         &self,
         path: &[&str],
         body: Value,
     ) -> Result<T> {
-        self.request(Request {
+        let request = Request {
             method: Method::POST,
             path,
+            query: Query::default(),
             body: Some(body),
-        })
-        .await
+        };
+        decode(&self.send(&request).await.result?)
     }
 
-    async fn request<T: DeserializeOwned>(&self, request: Request<'_>) -> Result<T> {
-        let Shared { http, auth } = &*self.shared;
-        let token = auth.token(http).await?;
-        match send(http, &request, &token).await {
-            Err(Error::Unauthorized(_)) => {
-                let token = auth.replace(http, &token).await?;
-                send(http, &request, &token).await
-            }
+    /// For requests that change something. `id` must be what makes repeating
+    /// the request harmless. If the outcome is unknown, the error says so.
+    pub(crate) async fn change(
+        &self,
+        method: Method,
+        path: &[&str],
+        body: Option<Value>,
+        id: &str,
+    ) -> Result<Vec<u8>> {
+        let request = Request {
+            method,
+            path,
+            query: Query::default(),
+            body,
+        };
+        let sent = self.send(&request).await;
+        match sent.result {
+            Err(source) if sent.unclear => Err(unconfirmed(id, source)),
             result => result,
         }
     }
+
+    async fn send(&self, request: &Request<'_>) -> Sent {
+        let Shared { http, auth, .. } = &*self.shared;
+        let token = match auth.token(http).await {
+            Ok(token) => token,
+            Err(error) => return not_sent(error),
+        };
+        let first = send_with(http, request, &token).await;
+        if !matches!(first.result, Err(Error::Unauthorized(_))) {
+            return first;
+        }
+        let mut second = match auth.replace(http, &token).await {
+            Ok(token) => send_with(http, request, &token).await,
+            Err(error) => not_sent(error),
+        };
+        second.unclear |= first.unclear;
+        second
+    }
+
+    pub(crate) fn account_if_set(&self) -> Option<&str> {
+        self.account_id.as_deref()
+    }
+
+    pub(crate) fn base_url(&self) -> &Url {
+        &self.shared.base_url
+    }
+
+    pub(crate) async fn token(&self) -> Result<SecretString> {
+        self.shared.auth.token(&self.shared.http).await
+    }
+
+    pub(crate) async fn replace_token(&self, rejected: &SecretString) -> Result<SecretString> {
+        self.shared.auth.replace(&self.shared.http, rejected).await
+    }
 }
 
-async fn send<T: DeserializeOwned>(
-    http: &Http,
-    request: &Request<'_>,
-    token: &SecretString,
-) -> Result<T> {
+pub(crate) fn unconfirmed(id: &str, source: Error) -> Error {
+    Error::Unconfirmed {
+        id: id.to_owned(),
+        source: Box::new(source),
+    }
+}
+
+fn not_sent(error: Error) -> Sent {
+    Sent {
+        result: Err(error),
+        unclear: false,
+    }
+}
+
+async fn send_with(http: &Http, request: &Request<'_>, token: &SecretString) -> Sent {
     let token = token.expose_secret();
     http.send(request, Some(token), &[token]).await
 }
@@ -115,7 +179,7 @@ pub struct PublicClientBuilder {
 }
 
 impl PublicClientBuilder {
-    /// The account that portfolio and price requests use.
+    /// The account to use.
     pub fn account_id(mut self, account_id: impl Into<String>) -> Self {
         self.config.account_id = Some(account_id.into());
         self
@@ -156,7 +220,8 @@ impl PublicClientBuilder {
         let base_url = self.config.validate()?;
         Ok(PublicClient {
             shared: Arc::new(Shared {
-                http: Http::new(&self.config, base_url)?,
+                http: Http::new(&self.config, base_url.clone())?,
+                base_url,
                 auth: Auth::new(self.config.secret, self.config.token_minutes),
             }),
             account_id: self.config.account_id,
